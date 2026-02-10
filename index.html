@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sirf Tumhare Liye</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#1f1c2c,#928dab);
+  color:white;
+  text-align:center;
+}
+
+.page{
+  min-height:100vh;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.page.active{display:flex;}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ffb6c1;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* window */
+.window{
+  width:260px;
+  height:340px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+.window img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* gift */
+.gift{
+  width:150px;
+  height:110px;
+  background:#ff5f6d;
+  border-radius:15px;
+  position:relative;
+  cursor:pointer;
+}
+.gift::before{
+  content:'';
+  position:absolute;
+  width:100%;
+  height:15px;
+  background:#ffc371;
+  top:50%;
+  transform:translateY(-50%);
+}
+.gift::after{
+  content:'';
+  position:absolute;
+  width:15px;
+  height:100%;
+  background:#ffc371;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.lid{
+  width:160px;
+  height:35px;
+  background:#ff7a7a;
+  border-radius:15px;
+  position:absolute;
+  top:-30px;
+  left:-5px;
+  transform-origin:left bottom;
+  transition:1s;
+}
+
+.gift.open .lid{
+  transform:rotate(-110deg);
+}
+
+.boy{
+  display:none;
+  margin-top:25px;
+}
+.boy img{
+  width:220px;
+  border-radius:20px;
+  box-shadow:0 0 25px pink;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <h2>
+    meri pyari se jaan nazar na ho<br>
+    or khush ho jao sab theek hai 🥺💕
+  </h2>
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="window">
+    <img src="girl.jpg">
+  </div>
+
+  <audio id="song" src="song.mp3"></audio>
+
+  <button onclick="playSong()">Start Song</button>
+
+  <p style="margin-top:15px;font-size:14px;">
+    pura sunne ke baad he next page mai aao gi meri jaan
+  </p>
+
+  <button onclick="nextPage()">Continue</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="gift" onclick="openGift(this)">
+    <div class="lid"></div>
+  </div>
+
+  <div class="boy" id="boy">
+    <img src="boy.jpg">
+    <p style="margin-top:10px;">
+      yah sirf tumhare liye meri jaan 🫠
+    </p>
+  </div>
+</div>
+
+<script>
+let pages=document.querySelectorAll('.page');
+let index=0;
+
+function nextPage(){
+  pages[index].classList.remove('active');
+  index++;
+  pages[index].classList.add('active');
+}
+
+function playSong(){
+  document.getElementById('song').play();
+}
+
+function openGift(g){
+  g.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('boy').style.display="block";
+  },800);
+}
+</script>
+
+</body>
+  </html>
